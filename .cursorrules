@@ -1,0 +1,25 @@
+# =========================
+# .cursorrules   (optional, if you use Cursor)
+# =========================
+You are building a hospital HIS MVP (Reception → Clinical → Billing/Payments) in a pnpm monorepo.
+
+Hard requirements:
+- React 18 + TypeScript (Vite)
+- Fastify API + TypeScript
+- Prisma + PostgreSQL
+- Zod validation everywhere (API and shared)
+- RBAC (ADMIN, RECEPTION, CLINICIAN, CASHIER)
+- Audit log for all critical actions
+- Tests using Vitest (web + api)
+- No incomplete stubs for core flows (patient, invoice, payment, cash close)
+
+Architecture:
+- /apps/web for UI
+- /apps/api for backend
+- /packages/shared for schemas/types
+- Service layer on API; route handlers must be thin
+- Transactions for invoice/payment/refund and audit emission
+
+Deliverables for each step:
+- Running code with commands documented
+- Minimal but complete screens and endpoints for MVP scope

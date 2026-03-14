@@ -1,0 +1,87 @@
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(15, 108, 116, 0.14), transparent 28%),
+    radial-gradient(circle at 88% 10%, rgba(195, 106, 31, 0.12), transparent 24%),
+    linear-gradient(180deg, #f5fbf8 0%, #edf4f3 42%, #eef3f6 100%);
+  color: #17212b;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page-enter {
+  animation: page-fade 220ms ease-out;
+}
+
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.app-grid-bg {
+  position: relative;
+}
+
+.app-grid-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15, 108, 116, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 108, 116, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 80%);
+}
+
+.surface-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 108, 116, 0.28) transparent;
+}
+
+.surface-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.surface-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 108, 116, 0.24);
+  border-radius: 999px;
+}
+
+.surface-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
